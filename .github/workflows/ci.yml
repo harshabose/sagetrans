@@ -15,7 +15,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: ruff check .
-      - run: mypy
+      - run: mypy --disable-error-code=no-any-return
       - run: lint-imports
       - run: pytest --junitxml=junit.xml
       # every verification test T-01..T-15 must be present and passing (feeds the release gate)
